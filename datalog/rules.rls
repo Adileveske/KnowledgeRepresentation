@@ -1,0 +1,167 @@
+%Datalog Rules
+
+% Degrees and routes (R1-R3)
+woDegree(?D) :- awardedBy(?D, ?I), researchUniversity(?I).
+hboDegree(?D) :- awardedBy(?D, ?I), universityOfAppliedSciences(?I).
+degreeField(?D, ?F) :- awardedFor(?D,?P), inField(?P,?F).
+hasKnownField(?A) :- holdsDegree(?A, ?D), degreeField(?D, ?F).
+directAdmissionField(?F) :- appliesTo(direct_admission, ?F).
+hasRoute(?A, direct_admission) :- holdsDegree(?A, ?D), woDegree(?D), degreeField(?D, ?F),
+    directAdmissionField(?F).
+hasRoute(?A, individual_review) :- holdsDegree(?A, ?D), woDegree(?D), degreeField(?D, ?F),
+    ~directAdmissionField(?F).
+hasRoute(?A, pre_masters) :- holdsDegree(?A, ?D), hboDegree(?D), degreeField(?D, ?F),
+    preMasterField(?F).
+hasSomeRoute(?A) :- hasRoute(?A, ?R).
+noRoute(?A) :- applicant(?A), hasKnownField(?A), ~hasSomeRoute(?A).
+fieldUnknown(?A) :- applicant(?A), ~hasKnownField(?A).
+
+hasApplicableRequirement(?A, ?Q) :- applicant(?A), hasRoute(?A, ?R), hasApplicableRequirement(?R, ?Q).
+
+applicant(?W) :- whatIf(?W, ?A).
+holdsDegree(?W, ?D) :- whatIf(?W, ?A), holdsDegree(?A, ?D).
+recordComplete(?W) :- whatIf(?W, ?A), recordComplete(?A).
+hasAssignedPackage(?W, ?P) :- whatIf(?W, ?A), hasAssignedPackage(?A, ?P).
+passedCourse(?W, ?C) :- whatIf(?W, ?A), passedCourse(?A, ?C).
+passedCourse(?W, ?C) :- whatIfPassesCourse(?W, ?C).
+testResultStatus(?W, ?S) :- whatIf(?W, ?A), testResultStatus(?A, ?S), ~whatIfPassesTest(?W).
+testResultStatus(?W, met) :- whatIfPassesTest(?W).
+testConflict(?W) :- whatIf(?W, ?A), testConflict(?A), ~whatIfPassesTest(?W).
+
+% Courses (R5)
+passedCourse(?A, ?C) :- hasTranscript(?A, ?T), listsEntry(?T,?E),recordsCourse(?E, ?C), isPassed(?E, true).
+confirmedBy(?A, ?C, ?E) :- hasTranscript(?A, ?T), listsEntry(?T, ?E), recordsCourse(?E, ?C), isPassed(?E, true).
+
+coversSubjectArea(?C, ?S) :- hasLearningOutcome(?C, ?L), coversSubjectArea(?L, ?S).
+
+% a course from another institution only counts through an aPPROVED match
+approvedCourseMatch(?M) :- courseMatch(?M), approvedBy(?M, ?B), admissionBoard(?B).
+coversSubjectArea(?C, ?S) :- approvedCourseMatch(?M), hasMatchedCourse(?M, ?C), coversSubjectArea(?M, ?S).
+countsToward(?C, ?Q) :- approvedCourseMatch(?M), hasMatchedCourse(?M, ?C), countsToward(?M, ?Q).
+
+aiCourse(?C) :- course(?C), coversSubjectArea(?C,?S), aiSubjectArea(?S).
+programmingCourse(?C) :- course(?C), coversSubjectArea(?C, programming).
+countsToward(?C, req_ai_credits) :- aiCourse(?C).
+countsToward(?C, req_programming_credits) :- programmingCourse(?C).
+
+applicantCoversArea(?A, ?S) :- passedCourse(?A, ?C), coversSubjectArea(?C, ?S), aiSubjectArea(?S).
+
+% Credits: each passed course counts once per requirement
+earnedCredits(?A, ?Q, #sum(?EC, ?C)) :- passedCourse(?A, ?C), countsToward(?C, ?Q),
+    hasCredits(?C, ?EC), creditRequirement(?Q).
+hasEarnedCredits(?A, ?Q) :- earnedCredits(?A, ?Q, ?X).
+creditTotal(?A, ?Q, ?X) :- earnedCredits(?A, ?Q, ?X).
+creditTotal(?A, ?Q, 0) :- applicant(?A), creditRequirement(?Q), ~hasEarnedCredits(?A, ?Q).
+creditsMet(?A, ?Q) :- creditTotal(?A, ?Q, ?X), minimumCredits(?Q, ?N), ?X >= ?N.
+
+% a passed course that counts but has no recorded EC makes the total unknown
+hasKnownCredits(?C) :- hasCredits(?C, ?EC).
+creditsUnknownFor(?A, ?Q) :- passedCourse(?A, ?C), countsToward(?C, ?Q), creditRequirement(?Q), ~hasKnownCredits(?C).
+
+% Pre-master (R3)
+preMasterApproved(?A) :- hasAssignedPackage(?A, ?P), approvedBy(?P, ?B), admissionBoard(?B).
+packageCourse(?A, ?C) :- hasAssignedPackage(?A, ?P), includesCourse(?P, ?C).
+hasPackageCourse(?A) :- packageCourse(?A, ?C).
+
+% a package is only valid with at least one course, a known EC value for every course,
+% and at most 30 EC in total (R3)
+packageCredits(?P, #sum(?EC, ?C)) :- includesCourse(?P, ?C), hasCredits(?C, ?EC).
+packageHasUnknownCredits(?P) :- includesCourse(?P, ?C), ~hasKnownCredits(?C).
+packageTotal(?P, ?X) :- packageCredits(?P, ?X), ~packageHasUnknownCredits(?P).
+packageWithinLimit(?P) :- packageTotal(?P, ?X), ?X <= 30.
+packageOverLimit(?A) :- hasAssignedPackage(?A, ?P), packageCredits(?P, ?X), ?X > 30.
+packageCreditsUnknown(?A) :- hasAssignedPackage(?A, ?P), packageHasUnknownCredits(?P).
+validPackage(?A) :- preMasterApproved(?A), hasPackageCourse(?A), ~packageOverLimit(?A), ~packageCreditsUnknown(?A).
+packageProblem(?A) :- preMasterApproved(?A), ~validPackage(?A).
+
+% a package course is only 'remaining' if the record of passes is complete;
+% otherwise a missing pass may just be a missing registration
+notYetPassed(?A, ?C) :- packageCourse(?A, ?C), ~passedCourse(?A, ?C).
+hasNotYetPassed(?A) :- notYetPassed(?A, ?C).
+remainingPackageCourse(?A, ?C) :- notYetPassed(?A, ?C), recordComplete(?A).
+unknownPackageCourse(?A, ?C) :- notYetPassed(?A, ?C), ~recordComplete(?A).
+packageCompleted(?A) :- validPackage(?A), ~hasNotYetPassed(?A).
+awaitingReview(?A) :- hasRoute(?A, pre_masters), ~preMasterApproved(?A).
+
+hasApplicableRequirement(?A, ?Q) :- hasRoute(?A, pre_masters), packageCompleted(?A), postPremasterRequirement(?Q).
+
+% Requirement status with an explicit closed-world boundary (R6)
+status(?A, ?Q, met) :- applicant(?A), hasApplicableRequirement(?A, ?Q), creditRequirement(?Q),
+    creditsMet(?A, ?Q).
+status(?A, ?Q, unmet) :- applicant(?A), hasApplicableRequirement(?A, ?Q), creditRequirement(?Q),
+    ~creditsMet(?A, ?Q), recordComplete(?A), ~creditsUnknownFor(?A, ?Q).
+status(?A, ?Q, unknown) :- applicant(?A), hasApplicableRequirement(?A, ?Q), creditRequirement(?Q),
+    ~creditsMet(?A, ?Q), ~recordComplete(?A).
+status(?A, ?Q, unknown) :- applicant(?A), hasApplicableRequirement(?A, ?Q), creditRequirement(?Q),
+    ~creditsMet(?A, ?Q), creditsUnknownFor(?A, ?Q).
+gap(?A, ?Q) :- status(?A, ?Q, unmet).
+academicUnmet(?A) :- gap(?A, ?Q).
+academicUnknown(?A) :- status(?A, ?Q, unknown).
+supportedBy(?A, ?Q, ?E) :- status(?A, ?Q, met), confirmedBy(?A, ?C, ?E), countsToward(?C, ?Q).
+
+% Programming test (R4)
+testExempt(?A) :- holdsDegree(?A, ?D), woDegree(?D), degreeField(?D, ?F), testExemptField(?F).
+testRequired(?A) :- holdsDegree(?A, ?D), hboDegree(?D).
+testRequired(?A) :- holdsDegree(?A, ?D), woDegree(?D), degreeField(?D, ?F), ~testExemptField(?F).
+testUndecided(?A) :- applicant(?A), ~testExempt(?A), ~testRequired(?A).
+conflictingAttempt(?R) :- testOutcome(?R, passed), testOutcome(?R, failed).
+testConflict(?A) :- hasTestResult(?A, ?R), conflictingAttempt(?R).
+validPassedAttempt(?A) :- hasTestResult(?A, ?R), testOutcome(?R, passed), ~conflictingAttempt(?R).
+validFailedAttempt(?A) :- hasTestResult(?A, ?R), testOutcome(?R, failed), ~conflictingAttempt(?R).
+testResultStatus(?A, met) :- validPassedAttempt(?A).
+testResultStatus(?A, unmet) :- validFailedAttempt(?A), ~validPassedAttempt(?A).
+hasTestResultStatus(?A) :- testResultStatus(?A, ?S).
+hasTestResultStatus(?A) :- testConflict(?A).
+
+testStatus(?A, not_applicable) :- testExempt(?A).
+testStatus(?A, ?S) :- testRequired(?A), testResultStatus(?A, ?S), ~testConflict(?A).
+testStatus(?A, conflict) :- testRequired(?A), testConflict(?A).
+testStatus(?A, unknown) :- testRequired(?A), ~hasTestResultStatus(?A).
+testStatus(?A, undecided) :- testUndecided(?A).
+
+testPending(?A) :- testStatus(?A, unknown).
+testFailed(?A) :- testStatus(?A, unmet).
+
+% Outcome with priorities R7, exactly one outcome per applicant
+earlyOutcome(?A, ineligible) :- noRoute(?A).
+earlyOutcome(?A, needs_review) :- fieldUnknown(?A).
+earlyOutcome(?A, pre_masters_approved) :- hasRoute(?A, pre_masters), validPackage(?A),
+    ~packageCompleted(?A).
+earlyOutcome(?A, needs_review) :- awaitingReview(?A).
+earlyOutcome(?A, needs_review) :- hasRoute(?A, pre_masters), packageProblem(?A).
+decidedEarly(?A) :- earlyOutcome(?A, ?O).
+
+blocked(?A) :- academicUnmet(?A).
+blocked(?A) :- testFailed(?A).
+blocked(?A) :- testStatus(?A, conflict).
+
+outcome(?A, ?O) :- earlyOutcome(?A, ?O).
+outcome(?A, ineligible) :- applicant(?A), ~decidedEarly(?A), blocked(?A).
+outcome(?A, needs_review) :- applicant(?A), ~decidedEarly(?A), ~blocked(?A), academicUnknown(?A).
+outcome(?A, eligible_after_conditions) :- applicant(?A), ~decidedEarly(?A), ~blocked(?A),
+    ~academicUnknown(?A), testPending(?A).
+outcome(?A, eligible) :- applicant(?A), ~decidedEarly(?A), ~blocked(?A),
+    ~academicUnknown(?A), ~testPending(?A).
+
+% sanity check: must be 1 for every applicant
+outcomeCount(?A, #count(?O)) :- outcome(?A, ?O).
+admissionCondition(?A, pass_programming_test) :- outcome(?A, eligible_after_conditions).
+
+nextStep(?A, enrol_in_msc_ai) :- outcome(?A, eligible).
+nextStep(?A, pass_programming_test) :- outcome(?A, eligible_after_conditions).
+nextStep(?A, complete_premaster_package) :- outcome(?A, pre_masters_approved).
+nextStep(?A, await_admission_board_review) :- awaitingReview(?A).
+nextStep(?A, ask_board_to_correct_package) :- hasRoute(?A, pre_masters), packageProblem(?A).
+nextStep(?A, provide_degree_details) :- fieldUnknown(?A).
+nextStep(?A, none_under_modelled_rules) :- noRoute(?A).
+nextStep(?A, take_extra_courses_or_request_premaster) :- outcome(?A, ineligible), academicUnmet(?A).
+nextStep(?A, contact_admission_board) :- outcome(?A, ineligible), ~decidedEarly(?A), ~academicUnmet(?A).
+nextStep(?A, complete_application_record) :- outcome(?A, needs_review), ~decidedEarly(?A).
+
+% Extra courses and whatif comparison (CQ13,CQ14,CQ17,CQ20)
+extraCourseOption(?A, ?Q, ?C) :- gap(?A, ?Q), approvedExtraCourse(?C), countsToward(?C, ?Q),
+    ~passedCourse(?A, ?C).
+remainingGap(?W, ?Q) :- whatIfProposal(?W), gap(?W, ?Q).
+hasRemainingGap(?W) :- remainingGap(?W, ?Q).
+coversAllGaps(?A, ?W) :- whatIf(?W, ?A), whatIfProposal(?W), ~hasRemainingGap(?W).
+outcomeComparison(?A, ?W, ?Before, ?After) :- whatIf(?W, ?A), outcome(?A, ?Before), outcome(?W, ?After).

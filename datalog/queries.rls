@@ -1,0 +1,124 @@
+isWhatIf(?W) :- whatIf(?W, ?A).
+realApplicant(?A) :- applicant(?A), ~isWhatIf(?A).
+% CQ01
+cq01(?F):-appliesTo(direct_admission, ?F).
+
+% CQ02
+cq02(?A,?R) :-realApplicant(?A), hasRoute(?A, ?R).
+cq02(?A, no_route) :- realApplicant(?A), noRoute(?A).
+cq02(?A, field_not_recorded) :- realApplicant(?A),fieldUnknown(?A).
+
+% CQ03
+cq03(?A, ?Q) :- realApplicant(?A),hasApplicableRequirement(?A, ?Q).
+
+% CQ04
+cq04(?A, ?C,?E):- realApplicant(?A), confirmedBy(?A, ?C, ?E).
+
+% CQ05
+cq05(?A, ?S) :- realApplicant(?A), applicantCoversArea(?A, ?S).
+% CQ06
+cq06(?C, ?Q, ?M, counts) :- approvedCourseMatch(?M), hasMatchedCourse(?M, ?C), countsToward(?M, ?Q).
+cq06(?C, ?Q, ?M, does_not_count_match_not_approved) :- courseMatch(?M), hasMatchedCourse(?M, ?C),
+    countsToward(?M, ?Q), ~approvedCourseMatch(?M).
+% CQ07
+cq07(?A, ?X, ?S) :- realApplicant(?A), status(?A, req_programming_credits, ?S),
+    creditTotal(?A, req_programming_credits, ?X).
+
+% CQ08
+cq08(?A, ?Q, ?E) :- realApplicant(?A), supportedBy(?A, ?Q, ?E).
+
+% CQ09
+cq09(?A, ?Q, unmet) :- realApplicant(?A), status(?A, ?Q, unmet).
+cq09(?A, ?Q, unknown) :- realApplicant(?A), status(?A, ?Q, unknown).
+
+% CQ10
+cq10(?A, exempt) :- realApplicant(?A), testExempt(?A).
+cq10(?A, required) :- realApplicant(?A), testRequired(?A).
+cq10(?A, undecided) :- realApplicant(?A), testUndecided(?A).
+
+% CQ11
+cq11(?A, ?S) :- realApplicant(?A), testRequired(?A), testStatus(?A, ?S).
+
+% CQ12
+% yes / no for every applicant, unknown when the route or the academic status is not known
+cq12Unknown(?A) :- fieldUnknown(?A).
+cq12Unknown(?A) :- academicUnknown(?A), testPending(?A).
+cq12(?A, yes) :- realApplicant(?A), admissionCondition(?A, pass_programming_test).
+cq12(?A, unknown) :- realApplicant(?A), cq12Unknown(?A), ~admissionCondition(?A, pass_programming_test).
+cq12(?A, no) :- realApplicant(?A), ~admissionCondition(?A, pass_programming_test), ~cq12Unknown(?A).
+
+% CQ13
+cq13(?A, ?Q,?C) :- realApplicant(?A), extraCourseOption(?A, ?Q, ?C).
+
+% CQ14
+cq14(?A, ?W, all_gaps_covered) :- coversAllGaps(?A, ?W).
+cq14(?A, ?W, ?Q) :- whatIf(?W, ?A), remainingGap(?W, ?Q).
+
+% CQ15
+cq15(?A, approved) :- realApplicant(?A), hasRoute(?A, pre_masters),preMasterApproved(?A).
+cq15(?A, awaiting_review) :- realApplicant(?A), awaitingReview(?A).
+
+% CQ16
+cq16(?A, ?C, passed) :- realApplicant(?A), packageCourse(?A, ?C), passedCourse(?A, ?C).
+cq16(?A, ?C, remaining) :- realApplicant(?A), remainingPackageCourse(?A, ?C).
+cq16(?A, ?C, unknown) :- realApplicant(?A), unknownPackageCourse(?A, ?C).
+
+% CQ17
+hasAdmissionCondition(?A) :- admissionCondition(?A, ?C).
+cq17(?A, ?W, ?After, ?C) :- whatIf(?W, ?A), hasRoute(?A, pre_masters),packageCompleted(?W),
+    outcome(?W, ?After), admissionCondition(?W, ?C).
+cq17(?A, ?W, ?After, no_condition) :- whatIf(?W, ?A), hasRoute(?A, pre_masters), packageCompleted(?W),
+    outcome(?W, ?After), ~hasAdmissionCondition(?W).
+cq17credits(?W, ?Q, ?X) :- whatIf(?W,?A), hasRoute(?A, pre_masters), packageCompleted(?W),
+    creditTotal(?W, ?Q, ?X).
+% CQ18
+cq18(?A, ?O) :- realApplicant(?A), outcome(?A, ?O).
+% CQ19
+cq19(?A, ?O, ?N) :- realApplicant(?A), outcome(?A, ?O), nextStep(?A, ?N).
+cq19reason(?A, route, ?R) :- realApplicant(?A), hasRoute(?A, ?R).
+cq19reason(?A, ?Q, ?S) :- realApplicant(?A), status(?A, ?Q, ?S).
+cq19reason(?A, req_programming_test, ?S) :- realApplicant(?A), testStatus(?A, ?S).
+
+% CQ20
+cq20(?A, ?W, ?Before, ?After) :- outcomeComparison(?A, ?W, ?Before, ?After).
+
+creditTotalKnown(?A, ?Q, ?X) :- realApplicant(?A), creditTotal(?A, ?Q, ?X), ~creditsUnknownFor(?A, ?Q).
+@export creditTotalKnown :- csv{}.
+@export packageTotal :- csv{}.
+packageStatus(?P, completed) :- realApplicant(?A), hasAssignedPackage(?A, ?P), packageCompleted(?A).
+packageStatus(?P, open) :- realApplicant(?A), hasAssignedPackage(?A, ?P), ~packageCompleted(?A).
+@export packageStatus :- csv{}.
+% Outcome checks!
+mismatch(?A, ?Expected, ?Got) :- expectedOutcome(?A, ?Expected), outcome(?A, ?Got), ?Expected != ?Got.
+noOutcome(?A) :- applicant(?A), ~hasAnyOutcome(?A).
+hasAnyOutcome(?A) :- outcome(?A, ?O).
+
+@export cq01 :- csv{}.
+@export cq02 :- csv{}.
+@export cq03 :- csv{}.
+@export cq04 :- csv{}.
+@export cq05 :- csv{}.
+@export cq06 :- csv{}.
+@export cq07 :- csv{}.
+@export cq08 :- csv{}.
+@export cq09 :- csv{}.
+@export cq10 :- csv{}.
+@export cq11 :- csv{}.
+@export cq12 :- csv{}.
+@export cq13 :- csv{}.
+@export cq14 :- csv{}.
+@export cq15 :- csv{}.
+@export cq16 :- csv{}.
+@export cq17 :- csv{}.
+@export cq17credits :- csv{}.
+@export cq18 :- csv{}.
+@export cq19 :- csv{}.
+@export cq19reason :- csv{}.
+@export cq20 :- csv{}.
+@export creditTotal :- csv{}.
+@export outcome :- csv{}.
+@export outcomeCount :- csv{}.
+@export mismatch :- csv{}.
+@export noOutcome :- csv{}.
+@export packageCredits :- csv{}.
+@export packageWithinLimit :- csv{}.

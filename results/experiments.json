@@ -1,0 +1,610 @@
+{
+  "E1_bram_passes_test_in_place": {
+    "owl": "INCONSISTENT"
+  },
+  "E2_bram_passes_test_as_copy": {
+    "owl_before": "eligible_after_conditions",
+    "owl_after": "eligible",
+    "datalog": [
+      [
+        "bram",
+        "bram_passes_test",
+        "eligible_after_conditions",
+        "eligible"
+      ]
+    ]
+  },
+  "E3_ivo_conflicting_test_result": {
+    "owl": "INCONSISTENT (PassedTestResult and FailedTestResult are disjoint)",
+    "datalog_ivo_test_status": [
+      [
+        "ivo",
+        "conflict"
+      ]
+    ],
+    "datalog_ivo_outcome": "ineligible",
+    "datalog_other_outcomes_unchanged": true
+  },
+  "E4_chloe_match_not_approved": {
+    "datalog_credits": [
+      [
+        "chloe",
+        "req_ai_credits",
+        "12"
+      ],
+      [
+        "chloe",
+        "req_programming_credits",
+        "6"
+      ]
+    ],
+    "datalog_status": [
+      [
+        "chloe",
+        "req_ai_credits",
+        "unmet"
+      ],
+      [
+        "chloe",
+        "req_programming_credits",
+        "met"
+      ],
+      [
+        "chloe",
+        "req_programming_test",
+        "met"
+      ],
+      [
+        "chloe",
+        "route",
+        "individual_review"
+      ]
+    ],
+    "datalog_outcome_before": "eligible",
+    "datalog_outcome_after": "ineligible",
+    "owl_outcome_after": "ineligible",
+    "owl_ai_courses_passed": [
+      "uva_intro_cognitive_science",
+      "uva_philosophy_of_mind"
+    ],
+    "datalog_test_status": [
+      [
+        "chloe",
+        "met"
+      ]
+    ],
+    "datalog_cq16": [],
+    "datalog_next_step": [
+      "take_extra_courses_or_request_premaster"
+    ],
+    "owl_cq16_remaining": null,
+    "owl_assessment_status": {
+      "assessment_chloe_ai": [
+        "unmet"
+      ],
+      "assessment_chloe_programming": [
+        "met"
+      ]
+    }
+  },
+  "E5_chloe_learning_outcome_removed": {
+    "datalog_credits": [
+      [
+        "chloe",
+        "req_ai_credits",
+        "12"
+      ],
+      [
+        "chloe",
+        "req_programming_credits",
+        "6"
+      ]
+    ],
+    "datalog_status": [
+      [
+        "chloe",
+        "req_ai_credits",
+        "unmet"
+      ],
+      [
+        "chloe",
+        "req_programming_credits",
+        "met"
+      ],
+      [
+        "chloe",
+        "req_programming_test",
+        "met"
+      ],
+      [
+        "chloe",
+        "route",
+        "individual_review"
+      ]
+    ],
+    "datalog_outcome_before": "eligible",
+    "datalog_outcome_after": "ineligible",
+    "owl_outcome_after": "ineligible",
+    "owl_ai_courses_passed": [
+      "leiden_language_and_computers",
+      "uva_intro_cognitive_science"
+    ],
+    "datalog_test_status": [
+      [
+        "chloe",
+        "met"
+      ]
+    ],
+    "datalog_cq16": [],
+    "datalog_next_step": [
+      "take_extra_courses_or_request_premaster"
+    ],
+    "owl_cq16_remaining": null,
+    "owl_assessment_status": {
+      "assessment_chloe_ai": [
+        "unmet"
+      ],
+      "assessment_chloe_programming": [
+        "met"
+      ]
+    }
+  },
+  "E6_gijs_record_complete": {
+    "datalog_credits": [
+      [
+        "gijs",
+        "req_ai_credits",
+        "6"
+      ],
+      [
+        "gijs",
+        "req_programming_credits",
+        "0"
+      ]
+    ],
+    "datalog_status": [
+      [
+        "gijs",
+        "req_ai_credits",
+        "unmet"
+      ],
+      [
+        "gijs",
+        "req_programming_credits",
+        "unmet"
+      ],
+      [
+        "gijs",
+        "req_programming_test",
+        "met"
+      ],
+      [
+        "gijs",
+        "route",
+        "individual_review"
+      ]
+    ],
+    "datalog_outcome_before": "needs_review",
+    "datalog_outcome_after": "ineligible",
+    "owl_outcome_after": "ineligible",
+    "owl_ai_courses_passed": [
+      "tud_intro_ai"
+    ],
+    "datalog_test_status": [
+      [
+        "gijs",
+        "met"
+      ]
+    ],
+    "datalog_cq16": [],
+    "datalog_next_step": [
+      "take_extra_courses_or_request_premaster"
+    ],
+    "owl_cq16_remaining": null,
+    "owl_assessment_status": {
+      "assessment_gijs_ai": [
+        "unmet"
+      ],
+      "assessment_gijs_programming": [
+        "unmet"
+      ]
+    }
+  },
+  "E7_ivo_passes_separate_retake": {
+    "datalog_credits": [
+      [
+        "ivo",
+        "req_ai_credits",
+        "0"
+      ],
+      [
+        "ivo",
+        "req_programming_credits",
+        "0"
+      ]
+    ],
+    "datalog_status": [
+      [
+        "ivo",
+        "req_programming_test",
+        "met"
+      ],
+      [
+        "ivo",
+        "route",
+        "direct_admission"
+      ]
+    ],
+    "datalog_outcome_before": "ineligible",
+    "datalog_outcome_after": "eligible",
+    "owl_outcome_after": "eligible",
+    "owl_ai_courses_passed": [],
+    "datalog_test_status": [
+      [
+        "ivo",
+        "met"
+      ]
+    ],
+    "datalog_cq16": [],
+    "datalog_next_step": [
+      "enrol_in_msc_ai"
+    ],
+    "owl_cq16_remaining": null,
+    "owl_assessment_status": {
+      "assessment_ivo_ai": [],
+      "assessment_ivo_programming": []
+    }
+  },
+  "E8_eva_package_36_EC": {
+    "datalog_credits": [
+      [
+        "eva",
+        "req_ai_credits",
+        "6"
+      ],
+      [
+        "eva",
+        "req_programming_credits",
+        "6"
+      ]
+    ],
+    "datalog_status": [
+      [
+        "eva",
+        "req_programming_test",
+        "unknown"
+      ],
+      [
+        "eva",
+        "route",
+        "pre_masters"
+      ]
+    ],
+    "datalog_outcome_before": "pre_masters_approved",
+    "datalog_outcome_after": "needs_review",
+    "owl_outcome_after": "needs_review",
+    "owl_ai_courses_passed": [
+      "vu_pm_logic"
+    ],
+    "datalog_test_status": [
+      [
+        "eva",
+        "unknown"
+      ]
+    ],
+    "datalog_cq16": [
+      [
+        "eva",
+        "vu_pm_extra_1",
+        "remaining"
+      ],
+      [
+        "eva",
+        "vu_pm_extra_2",
+        "remaining"
+      ],
+      [
+        "eva",
+        "vu_pm_knowledge_representation",
+        "remaining"
+      ],
+      [
+        "eva",
+        "vu_pm_logic",
+        "passed"
+      ],
+      [
+        "eva",
+        "vu_pm_machine_learning",
+        "remaining"
+      ],
+      [
+        "eva",
+        "vu_pm_nlp",
+        "remaining"
+      ]
+    ],
+    "datalog_next_step": [
+      "ask_board_to_correct_package"
+    ],
+    "owl_cq16_remaining": [
+      "vu_pm_extra_1",
+      "vu_pm_extra_2",
+      "vu_pm_knowledge_representation",
+      "vu_pm_machine_learning",
+      "vu_pm_nlp"
+    ],
+    "owl_assessment_status": {
+      "assessment_eva_ai": [],
+      "assessment_eva_programming": []
+    }
+  },
+  "E9_eva_package_without_courses": {
+    "datalog_credits": [
+      [
+        "eva",
+        "req_ai_credits",
+        "6"
+      ],
+      [
+        "eva",
+        "req_programming_credits",
+        "6"
+      ]
+    ],
+    "datalog_status": [
+      [
+        "eva",
+        "req_programming_test",
+        "unknown"
+      ],
+      [
+        "eva",
+        "route",
+        "pre_masters"
+      ]
+    ],
+    "datalog_outcome_before": "pre_masters_approved",
+    "datalog_outcome_after": "needs_review",
+    "owl_outcome_after": "(none)",
+    "owl_ai_courses_passed": [
+      "vu_pm_logic"
+    ],
+    "datalog_test_status": [
+      [
+        "eva",
+        "unknown"
+      ]
+    ],
+    "datalog_cq16": [],
+    "datalog_next_step": [
+      "ask_board_to_correct_package"
+    ],
+    "owl_cq16_remaining": [],
+    "owl_assessment_status": {
+      "assessment_eva_ai": [],
+      "assessment_eva_programming": []
+    }
+  },
+  "E10_eva_record_incomplete": {
+    "datalog_credits": [
+      [
+        "eva",
+        "req_ai_credits",
+        "6"
+      ],
+      [
+        "eva",
+        "req_programming_credits",
+        "6"
+      ]
+    ],
+    "datalog_status": [
+      [
+        "eva",
+        "req_programming_test",
+        "unknown"
+      ],
+      [
+        "eva",
+        "route",
+        "pre_masters"
+      ]
+    ],
+    "datalog_outcome_before": "pre_masters_approved",
+    "datalog_outcome_after": "pre_masters_approved",
+    "owl_outcome_after": "pre_masters_approved",
+    "owl_ai_courses_passed": [
+      "vu_pm_logic"
+    ],
+    "datalog_test_status": [
+      [
+        "eva",
+        "unknown"
+      ]
+    ],
+    "datalog_cq16": [
+      [
+        "eva",
+        "vu_pm_knowledge_representation",
+        "unknown"
+      ],
+      [
+        "eva",
+        "vu_pm_logic",
+        "passed"
+      ],
+      [
+        "eva",
+        "vu_pm_machine_learning",
+        "unknown"
+      ],
+      [
+        "eva",
+        "vu_pm_nlp",
+        "unknown"
+      ]
+    ],
+    "datalog_next_step": [
+      "complete_premaster_package"
+    ],
+    "owl_cq16_remaining": [],
+    "owl_assessment_status": {
+      "assessment_eva_ai": [],
+      "assessment_eva_programming": []
+    }
+  },
+  "E11_eva_package_course_without_EC": {
+    "datalog_credits": [
+      [
+        "eva",
+        "req_ai_credits",
+        "6"
+      ],
+      [
+        "eva",
+        "req_programming_credits",
+        "6"
+      ]
+    ],
+    "datalog_status": [
+      [
+        "eva",
+        "req_programming_test",
+        "unknown"
+      ],
+      [
+        "eva",
+        "route",
+        "pre_masters"
+      ]
+    ],
+    "datalog_outcome_before": "pre_masters_approved",
+    "datalog_outcome_after": "needs_review",
+    "owl_outcome_after": "(none)",
+    "owl_ai_courses_passed": [
+      "vu_pm_logic"
+    ],
+    "datalog_test_status": [
+      [
+        "eva",
+        "unknown"
+      ]
+    ],
+    "datalog_cq16": [
+      [
+        "eva",
+        "vu_pm_knowledge_representation",
+        "remaining"
+      ],
+      [
+        "eva",
+        "vu_pm_logic",
+        "passed"
+      ],
+      [
+        "eva",
+        "vu_pm_machine_learning",
+        "remaining"
+      ],
+      [
+        "eva",
+        "vu_pm_nlp",
+        "remaining"
+      ],
+      [
+        "eva",
+        "vu_pm_unregistered",
+        "remaining"
+      ]
+    ],
+    "datalog_next_step": [
+      "ask_board_to_correct_package"
+    ],
+    "owl_cq16_remaining": [
+      "vu_pm_knowledge_representation",
+      "vu_pm_machine_learning",
+      "vu_pm_nlp",
+      "vu_pm_unregistered"
+    ],
+    "owl_assessment_status": {
+      "assessment_eva_ai": [],
+      "assessment_eva_programming": []
+    }
+  },
+  "E12_daan_ai_course_without_EC": {
+    "datalog_credits": [
+      [
+        "daan",
+        "req_ai_credits",
+        "12"
+      ],
+      [
+        "daan",
+        "req_programming_credits",
+        "0"
+      ]
+    ],
+    "datalog_status": [
+      [
+        "daan",
+        "req_ai_credits",
+        "unknown"
+      ],
+      [
+        "daan",
+        "req_programming_credits",
+        "unmet"
+      ],
+      [
+        "daan",
+        "req_programming_test",
+        "unknown"
+      ],
+      [
+        "daan",
+        "route",
+        "individual_review"
+      ]
+    ],
+    "datalog_outcome_before": "ineligible",
+    "datalog_outcome_after": "ineligible",
+    "owl_outcome_after": "ineligible",
+    "owl_ai_courses_passed": [
+      "rug_cognitive_psychology",
+      "rug_hci",
+      "rug_neural_networks"
+    ],
+    "datalog_test_status": [
+      [
+        "daan",
+        "unknown"
+      ]
+    ],
+    "datalog_cq16": [],
+    "datalog_next_step": [
+      "take_extra_courses_or_request_premaster"
+    ],
+    "owl_cq16_remaining": null,
+    "owl_assessment_status": {
+      "assessment_daan_ai": [],
+      "assessment_daan_programming": [
+        "unmet"
+      ]
+    }
+  },
+  "checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": true,
+    "E7": true,
+    "E8": true,
+    "E9": true,
+    "E10": true,
+    "E11": true,
+    "E12": true
+  }
+}

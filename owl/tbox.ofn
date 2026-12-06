@@ -1,0 +1,499 @@
+Prefix(:=<http://example.org/kr-admission#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<http://example.org/kr-admission/tbox>
+Annotation(rdfs:comment "Admission to the VU MSc AI - TBox. The ABox is generated into owl/abox.ofn.")
+
+############################################################################
+# Declarations
+############################################################################
+
+# --- people, degrees, programmes
+Declaration(Class(:Applicant))
+Declaration(Class(:Application))
+Declaration(Class(:BachelorsDegree))
+Declaration(Class(:BachelorsProgramme))
+Declaration(Class(:MscProgramme))
+Declaration(Class(:Institution))
+Declaration(Class(:ResearchUniversity))
+Declaration(Class(:UniversityOfAppliedSciences))
+Declaration(Class(:WoDegree))
+Declaration(Class(:HboDegree))
+Declaration(Class(:FieldOfStudy))
+Declaration(Class(:DirectAdmissionField))
+Declaration(Class(:PreMasterField))
+Declaration(Class(:TestExemptField))
+
+# --- policy and assessment
+Declaration(Class(:AdmissionPolicy))
+Declaration(Class(:AdmissionRoute))
+Declaration(Class(:EntryRequirement))
+Declaration(Class(:DegreeRequirement))
+Declaration(Class(:SubjectRequirement))
+Declaration(Class(:AiCreditRequirement))
+Declaration(Class(:ProgrammingCreditRequirement))
+Declaration(Class(:TestRequirement))
+Declaration(Class(:PreMasterRequirement))
+Declaration(Class(:AdmissionCondition))
+Declaration(Class(:AdmissionBoard))
+Declaration(Class(:RequirementAssessment))
+Declaration(Class(:EligibilityAssessment))
+Declaration(Class(:Evidence))
+Declaration(Class(:RequirementStatus))
+Declaration(Class(:EligibilityOutcome))
+
+# --- courses, tests, pre-master
+Declaration(Class(:Transcript))
+Declaration(Class(:TranscriptEntry))
+Declaration(Class(:PassedEntry))
+Declaration(Class(:Course))
+Declaration(Class(:ApprovedExtraCourse))
+Declaration(Class(:AiCourse))
+Declaration(Class(:ProgrammingCourse))
+Declaration(Class(:SubjectArea))
+Declaration(Class(:AiSubjectArea))
+Declaration(Class(:LearningOutcome))
+Declaration(Class(:CourseMatch))
+Declaration(Class(:ApprovedCourseMatch))
+Declaration(Class(:ProgrammingTest))
+Declaration(Class(:TestResult))
+Declaration(Class(:PassedTestResult))
+Declaration(Class(:FailedTestResult))
+Declaration(Class(:TestExemption))
+Declaration(Class(:PreMastersProgramme))
+Declaration(Class(:PreMastersPackage))
+Declaration(Class(:ApprovedPackage))
+Declaration(Class(:ValidPackage))
+Declaration(Class(:OverLimitPackage))
+Declaration(Class(:CompletedPackage))
+Declaration(Class(:OpenPackage))
+
+# --- helper classes that classify applicants
+Declaration(Class(:CompleteRecordApplicant))
+Declaration(Class(:IncompleteRecordApplicant))
+Declaration(Class(:DirectAdmissionCandidate))
+Declaration(Class(:IndividualReviewCandidate))
+Declaration(Class(:PreMastersCandidate))
+Declaration(Class(:NoRouteApplicant))
+Declaration(Class(:TestExemptApplicant))
+Declaration(Class(:TestRequiredApplicant))
+Declaration(Class(:PassedTestApplicant))
+Declaration(Class(:FailedTestApplicant))
+Declaration(Class(:PendingTestApplicant))
+Declaration(Class(:TestOk))
+Declaration(Class(:MeetsAiCredits))
+Declaration(Class(:MeetsProgrammingCredits))
+Declaration(Class(:SatisfiesSubjectRequirements))
+Declaration(Class(:AcademicGapConfirmed))
+Declaration(Class(:AcademicUnknown))
+Declaration(Class(:AcademicallyCleared))
+Declaration(Class(:NoProgrammingCourseApplicant))
+Declaration(Class(:PreMasterApprovedApplicant))
+Declaration(Class(:PreMasterInProgressApplicant))
+Declaration(Class(:AwaitingReviewApplicant))
+Declaration(Class(:OutcomeEligible))
+Declaration(Class(:OutcomeEligibleAfterConditions))
+Declaration(Class(:OutcomePreMastersApproved))
+Declaration(Class(:OutcomeIneligible))
+Declaration(Class(:OutcomeNeedsReview))
+Declaration(Class(:MetAssessment))
+Declaration(Class(:UnmetAssessment))
+Declaration(Class(:UnknownAssessment))
+
+# --- object properties
+Declaration(ObjectProperty(:holdsDegree))
+Declaration(ObjectProperty(:awardedBy))
+Declaration(ObjectProperty(:awardedFor))
+Declaration(ObjectProperty(:inField))
+Declaration(ObjectProperty(:hasApplication))
+Declaration(ObjectProperty(:forProgramme))
+Declaration(ObjectProperty(:includesRoute))
+Declaration(ObjectProperty(:appliesTo))
+Declaration(ObjectProperty(:hasRoute))
+Declaration(ObjectProperty(:hasApplicableRequirement))
+Declaration(ObjectProperty(:hasTranscript))
+Declaration(ObjectProperty(:listsEntry))
+Declaration(ObjectProperty(:recordsCourse))
+Declaration(ObjectProperty(:passedEntrySelf))
+Declaration(ObjectProperty(:passedCourse))
+Declaration(ObjectProperty(:offeredBy))
+Declaration(ObjectProperty(:coversSubjectArea))
+Declaration(ObjectProperty(:hasLearningOutcome))
+Declaration(ObjectProperty(:hasMatchedCourse))
+Declaration(ObjectProperty(:approvedBy))
+Declaration(ObjectProperty(:approvedMatchSelf))
+Declaration(ObjectProperty(:countsToward))
+Declaration(ObjectProperty(:addressesRequirement))
+Declaration(ObjectProperty(:satisfiesRequirement))
+Declaration(ObjectProperty(:hasTestResult))
+Declaration(ObjectProperty(:forTest))
+Declaration(ObjectProperty(:hasAssignedPackage))
+Declaration(ObjectProperty(:includesCourse))
+Declaration(ObjectProperty(:hasOutcome))
+Declaration(ObjectProperty(:hasCondition))
+Declaration(ObjectProperty(:hasStatus))
+Declaration(ObjectProperty(:assessesApplicant))
+Declaration(ObjectProperty(:assessesRequirement))
+Declaration(ObjectProperty(:supportedBy))
+
+# --- data properties
+Declaration(DataProperty(:isPassed))
+Declaration(DataProperty(:hasCredits))
+Declaration(DataProperty(:hasAiCredits))
+Declaration(DataProperty(:hasProgrammingCredits))
+Declaration(DataProperty(:hasMinimumAiCredits))
+Declaration(DataProperty(:hasMinimumProgrammingCredits))
+Declaration(DataProperty(:isRecordComplete))
+Declaration(DataProperty(:isCompleted))
+Declaration(DataProperty(:hasPackageCredits))
+Declaration(DataProperty(:hasIntakeYear))
+
+# --- named values used in the TBox
+Declaration(NamedIndividual(:direct_admission))
+Declaration(NamedIndividual(:individual_review))
+Declaration(NamedIndividual(:pre_masters))
+Declaration(NamedIndividual(:met))
+Declaration(NamedIndividual(:unmet))
+Declaration(NamedIndividual(:unknown))
+Declaration(NamedIndividual(:not_applicable))
+Declaration(NamedIndividual(:eligible))
+Declaration(NamedIndividual(:eligible_after_conditions))
+Declaration(NamedIndividual(:pre_masters_approved))
+Declaration(NamedIndividual(:ineligible))
+Declaration(NamedIndividual(:needs_review))
+Declaration(NamedIndividual(:req_degree))
+Declaration(NamedIndividual(:req_ai_credits))
+Declaration(NamedIndividual(:req_programming_credits))
+Declaration(NamedIndividual(:req_programming_test))
+Declaration(NamedIndividual(:req_premaster_package))
+Declaration(NamedIndividual(:cond_pass_programming_test))
+Declaration(NamedIndividual(:programming))
+Declaration(NamedIndividual(:artificial_intelligence))
+Declaration(NamedIndividual(:computer_science))
+Declaration(NamedIndividual(:business_analytics))
+Declaration(NamedIndividual(:cognitive_science_and_ai))
+Declaration(NamedIndividual(:data_science))
+Declaration(NamedIndividual(:information_sciences))
+Declaration(NamedIndividual(:econometrics))
+Declaration(NamedIndividual(:beta_gamma))
+Declaration(NamedIndividual(:applied_ai))
+Declaration(NamedIndividual(:ict))
+Declaration(NamedIndividual(:machine_learning))
+Declaration(NamedIndividual(:knowledge_representation))
+Declaration(NamedIndividual(:computational_linguistics))
+Declaration(NamedIndividual(:cognitive_science))
+Declaration(NamedIndividual(:human_computer_interaction))
+Declaration(NamedIndividual(:ai_philosophy_ethics))
+Declaration(NamedIndividual(:logic))
+
+
+# taxonomy, covering and disjointness
+
+
+DisjointClasses(:Applicant :Application :BachelorsDegree :BachelorsProgramme :MscProgramme
+  :Institution :FieldOfStudy :AdmissionPolicy :AdmissionRoute :EntryRequirement :AdmissionCondition
+  :AdmissionBoard :RequirementAssessment :EligibilityAssessment :RequirementStatus :EligibilityOutcome
+  :Transcript :TranscriptEntry :Course :SubjectArea :LearningOutcome :CourseMatch :ProgrammingTest
+  :TestResult :PreMastersPackage)
+
+# covering + disjointness
+EquivalentClasses(:BachelorsDegree ObjectUnionOf(:WoDegree :HboDegree))
+DisjointClasses(:WoDegree :HboDegree)
+EquivalentClasses(:Institution ObjectUnionOf(:ResearchUniversity :UniversityOfAppliedSciences))
+DisjointClasses(:ResearchUniversity :UniversityOfAppliedSciences)
+EquivalentClasses(:WoDegree ObjectIntersectionOf(:BachelorsDegree ObjectSomeValuesFrom(:awardedBy :ResearchUniversity)))
+EquivalentClasses(:HboDegree ObjectIntersectionOf(:BachelorsDegree ObjectSomeValuesFrom(:awardedBy :UniversityOfAppliedSciences)))
+SubClassOf(:BachelorsDegree ObjectExactCardinality(1 :awardedBy :Institution))
+SubClassOf(:Applicant ObjectExactCardinality(1 :holdsDegree :BachelorsDegree))
+SubClassOf(:PreMastersProgramme :MscProgramme)
+
+# requirements
+SubClassOf(:DegreeRequirement :EntryRequirement)
+SubClassOf(:SubjectRequirement :EntryRequirement)
+SubClassOf(:AiCreditRequirement :SubjectRequirement)
+SubClassOf(:ProgrammingCreditRequirement :SubjectRequirement)
+SubClassOf(:TestRequirement :EntryRequirement)
+SubClassOf(:PreMasterRequirement :EntryRequirement)
+SubClassOf(:TestExemption :AdmissionCondition)
+SubClassOf(:TranscriptEntry :Evidence)
+SubClassOf(:TestResult :Evidence)
+SubClassOf(:PassedTestResult :TestResult)
+SubClassOf(:FailedTestResult :TestResult)
+DisjointClasses(:PassedTestResult :FailedTestResult)
+
+
+EquivalentClasses(:AdmissionRoute ObjectOneOf(:direct_admission :individual_review :pre_masters))
+EquivalentClasses(:RequirementStatus ObjectOneOf(:met :unmet :unknown :not_applicable))
+EquivalentClasses(:EligibilityOutcome ObjectOneOf(:eligible :eligible_after_conditions :pre_masters_approved :ineligible :needs_review))
+EquivalentClasses(:DirectAdmissionField ObjectOneOf(:artificial_intelligence :computer_science :business_analytics
+  :cognitive_science_and_ai :data_science :information_sciences :econometrics :beta_gamma))
+EquivalentClasses(:PreMasterField ObjectOneOf(:applied_ai :ict))
+EquivalentClasses(:TestExemptField ObjectOneOf(:artificial_intelligence :computer_science))
+SubClassOf(:DirectAdmissionField :FieldOfStudy)
+SubClassOf(:PreMasterField :FieldOfStudy)
+SubClassOf(:TestExemptField :FieldOfStudy)
+EquivalentClasses(:AiSubjectArea ObjectOneOf(:machine_learning :knowledge_representation :computational_linguistics
+  :cognitive_science :human_computer_interaction :ai_philosophy_ethics :logic))
+SubClassOf(:AiSubjectArea :SubjectArea)
+ClassAssertion(:SubjectArea :programming)
+ClassAssertion(:AiCreditRequirement :req_ai_credits)
+ClassAssertion(:ProgrammingCreditRequirement :req_programming_credits)
+ClassAssertion(:DegreeRequirement :req_degree)
+ClassAssertion(:TestRequirement :req_programming_test)
+ClassAssertion(:PreMasterRequirement :req_premaster_package)
+ClassAssertion(:AdmissionCondition :cond_pass_programming_test)
+
+
+#  Domains,  ranges, characteristics, role chain
+
+
+ObjectPropertyDomain(:holdsDegree :Applicant)
+ObjectPropertyRange(:holdsDegree :BachelorsDegree)
+FunctionalObjectProperty(:awardedBy)
+ObjectPropertyDomain(:awardedBy :BachelorsDegree)
+ObjectPropertyRange(:awardedBy :Institution)
+ObjectPropertyDomain(:awardedFor :BachelorsDegree)
+ObjectPropertyRange(:awardedFor :BachelorsProgramme)
+ObjectPropertyDomain(:inField :BachelorsProgramme)
+ObjectPropertyRange(:inField :FieldOfStudy)
+ObjectPropertyDomain(:hasApplication :Applicant)
+ObjectPropertyRange(:hasApplication :Application)
+ObjectPropertyRange(:forProgramme :MscProgramme)
+ObjectPropertyDomain(:includesRoute :AdmissionPolicy)
+ObjectPropertyRange(:includesRoute :AdmissionRoute)
+ObjectPropertyDomain(:appliesTo :AdmissionRoute)
+ObjectPropertyRange(:appliesTo :FieldOfStudy)
+FunctionalObjectProperty(:hasRoute)
+ObjectPropertyDomain(:hasRoute :Applicant)
+ObjectPropertyRange(:hasRoute :AdmissionRoute)
+ObjectPropertyRange(:hasApplicableRequirement :EntryRequirement)
+ObjectPropertyDomain(:hasTranscript :Applicant)
+ObjectPropertyRange(:hasTranscript :Transcript)
+ObjectPropertyDomain(:listsEntry :Transcript)
+ObjectPropertyRange(:listsEntry :TranscriptEntry)
+ObjectPropertyDomain(:recordsCourse :TranscriptEntry)
+ObjectPropertyRange(:recordsCourse :Course)
+ObjectPropertyRange(:passedCourse :Course)
+ObjectPropertyDomain(:offeredBy :Course)
+ObjectPropertyRange(:offeredBy :Institution)
+ObjectPropertyRange(:coversSubjectArea :SubjectArea)
+ObjectPropertyDomain(:hasLearningOutcome :Course)
+ObjectPropertyRange(:hasLearningOutcome :LearningOutcome)
+ObjectPropertyDomain(:hasMatchedCourse :CourseMatch)
+ObjectPropertyRange(:hasMatchedCourse :Course)
+ObjectPropertyRange(:approvedBy :AdmissionBoard)
+ObjectPropertyRange(:countsToward :EntryRequirement)
+ObjectPropertyDomain(:addressesRequirement :ApprovedExtraCourse)
+ObjectPropertyRange(:addressesRequirement :EntryRequirement)
+ObjectPropertyDomain(:satisfiesRequirement :Applicant)
+ObjectPropertyRange(:satisfiesRequirement :EntryRequirement)
+ObjectPropertyDomain(:hasTestResult :Applicant)
+ObjectPropertyRange(:hasTestResult :TestResult)
+ObjectPropertyDomain(:forTest :TestResult)
+ObjectPropertyRange(:forTest :ProgrammingTest)
+ObjectPropertyDomain(:hasAssignedPackage :Applicant)
+ObjectPropertyRange(:hasAssignedPackage :PreMastersPackage)
+ObjectPropertyDomain(:includesCourse :PreMastersPackage)
+ObjectPropertyRange(:includesCourse :Course)
+FunctionalObjectProperty(:hasOutcome)
+ObjectPropertyDomain(:hasOutcome :Applicant)
+ObjectPropertyRange(:hasOutcome :EligibilityOutcome)
+ObjectPropertyDomain(:hasCondition :Applicant)
+ObjectPropertyRange(:hasCondition :AdmissionCondition)
+FunctionalObjectProperty(:hasStatus)
+ObjectPropertyDomain(:hasStatus :RequirementAssessment)
+ObjectPropertyRange(:hasStatus :RequirementStatus)
+FunctionalObjectProperty(:assessesApplicant)
+ObjectPropertyRange(:assessesApplicant :Applicant)
+FunctionalObjectProperty(:assessesRequirement)
+ObjectPropertyDomain(:assessesRequirement :RequirementAssessment)
+ObjectPropertyRange(:assessesRequirement :EntryRequirement)
+ObjectPropertyDomain(:supportedBy :RequirementAssessment)
+ObjectPropertyRange(:supportedBy :Evidence)
+
+DataPropertyDomain(:isPassed :TranscriptEntry)
+DataPropertyRange(:isPassed xsd:boolean)
+FunctionalDataProperty(:isPassed)
+DataPropertyDomain(:hasCredits :Course)
+DataPropertyRange(:hasCredits xsd:integer)
+FunctionalDataProperty(:hasAiCredits)
+DataPropertyDomain(:hasAiCredits :Applicant)
+DataPropertyRange(:hasAiCredits xsd:integer)
+FunctionalDataProperty(:hasProgrammingCredits)
+DataPropertyDomain(:hasProgrammingCredits :Applicant)
+DataPropertyRange(:hasProgrammingCredits xsd:integer)
+DataPropertyDomain(:hasMinimumAiCredits :AiCreditRequirement)
+DataPropertyRange(:hasMinimumAiCredits xsd:integer)
+DataPropertyDomain(:hasMinimumProgrammingCredits :ProgrammingCreditRequirement)
+DataPropertyRange(:hasMinimumProgrammingCredits xsd:integer)
+FunctionalDataProperty(:isRecordComplete)
+DataPropertyDomain(:isRecordComplete :Applicant)
+DataPropertyRange(:isRecordComplete xsd:boolean)
+FunctionalDataProperty(:hasPackageCredits)
+DataPropertyDomain(:hasPackageCredits :PreMastersPackage)
+DataPropertyRange(:hasPackageCredits xsd:integer)
+FunctionalDataProperty(:isCompleted)
+DataPropertyDomain(:isCompleted :PreMastersPackage)
+DataPropertyRange(:isCompleted xsd:boolean)
+DataPropertyDomain(:hasIntakeYear :Application)
+DataPropertyRange(:hasIntakeYear xsd:integer)
+
+# requirements are inherited
+SubObjectPropertyOf(ObjectPropertyChain(:hasRoute :hasApplicableRequirement) :hasApplicableRequirement)
+
+EquivalentClasses(:PassedEntry ObjectIntersectionOf(:TranscriptEntry DataHasValue(:isPassed "true"^^xsd:boolean)))
+SubClassOf(:PassedEntry ObjectHasSelf(:passedEntrySelf))
+SubObjectPropertyOf(ObjectPropertyChain(:hasTranscript :listsEntry :passedEntrySelf :recordsCourse) :passedCourse)
+
+# a course covers the subject areas of its learning outcomes
+SubObjectPropertyOf(ObjectPropertyChain(:hasLearningOutcome :coversSubjectArea) :coversSubjectArea)
+
+# reified course match: only APPROVED matches pass their area and requirement on to the course
+EquivalentClasses(:ApprovedCourseMatch ObjectIntersectionOf(:CourseMatch ObjectSomeValuesFrom(:approvedBy :AdmissionBoard)))
+SubClassOf(:ApprovedCourseMatch ObjectHasSelf(:approvedMatchSelf))
+SubObjectPropertyOf(ObjectPropertyChain(ObjectInverseOf(:hasMatchedCourse) :approvedMatchSelf :coversSubjectArea) :coversSubjectArea)
+SubObjectPropertyOf(ObjectPropertyChain(ObjectInverseOf(:hasMatchedCourse) :approvedMatchSelf :countsToward) :countsToward)
+
+# an applicant covers the subject areas of the courses they passed(CQ05)
+SubObjectPropertyOf(ObjectPropertyChain(:passedCourse :coversSubjectArea):coversSubjectArea)
+
+# Layer 2: classifying definitions of courses and applicants
+
+# courses
+EquivalentClasses(:AiCourse ObjectIntersectionOf(:Course ObjectSomeValuesFrom(:coversSubjectArea :AiSubjectArea)))
+EquivalentClasses(:ProgrammingCourse ObjectIntersectionOf(:Course ObjectHasValue(:coversSubjectArea :programming)))
+SubClassOf(:AiCourse ObjectHasValue(:countsToward :req_ai_credits))
+SubClassOf(:ProgrammingCourse ObjectHasValue(:countsToward :req_programming_credits))
+SubClassOf(:ApprovedExtraCourse :Course)
+SubClassOf(ObjectIntersectionOf(:ApprovedExtraCourse :AiCourse) ObjectHasValue(:addressesRequirement :req_ai_credits))
+SubClassOf(ObjectIntersectionOf(:ApprovedExtraCourse :ProgrammingCourse) ObjectHasValue(:addressesRequirement :req_programming_credits))
+EquivalentClasses(:CompleteRecordApplicant ObjectIntersectionOf(:Applicant DataHasValue(:isRecordComplete "true"^^xsd:boolean)))
+EquivalentClasses(:IncompleteRecordApplicant ObjectIntersectionOf(:Applicant DataHasValue(:isRecordComplete "false"^^xsd:boolean)))
+
+# routes (R1-R3)
+EquivalentClasses(:DirectAdmissionCandidate ObjectIntersectionOf(:Applicant
+  ObjectSomeValuesFrom(:holdsDegree ObjectIntersectionOf(:WoDegree
+    ObjectSomeValuesFrom(:awardedFor ObjectSomeValuesFrom(:inField :DirectAdmissionField))))))
+
+EquivalentClasses(:IndividualReviewCandidate ObjectIntersectionOf(:Applicant
+  ObjectSomeValuesFrom(:holdsDegree ObjectIntersectionOf(:WoDegree
+    ObjectSomeValuesFrom(:awardedFor ObjectSomeValuesFrom(:inField
+      ObjectIntersectionOf(:FieldOfStudy ObjectComplementOf(:DirectAdmissionField))))))))
+EquivalentClasses(:PreMastersCandidate ObjectIntersectionOf(:Applicant
+  ObjectSomeValuesFrom(:holdsDegree ObjectIntersectionOf(:HboDegree
+    ObjectSomeValuesFrom(:awardedFor ObjectSomeValuesFrom(:inField :PreMasterField))))))
+EquivalentClasses(:NoRouteApplicant ObjectIntersectionOf(:Applicant
+  ObjectSomeValuesFrom(:holdsDegree ObjectIntersectionOf(:HboDegree
+    ObjectSomeValuesFrom(:awardedFor ObjectSomeValuesFrom(:inField
+      ObjectIntersectionOf(:FieldOfStudy ObjectComplementOf(:PreMasterField))))))))
+SubClassOf(:DirectAdmissionCandidate ObjectHasValue(:hasRoute :direct_admission))
+
+SubClassOf(:IndividualReviewCandidate ObjectHasValue(:hasRoute :individual_review))
+SubClassOf(:PreMastersCandidate ObjectHasValue(:hasRoute :pre_masters))
+
+SubClassOf(:NoRouteApplicant ObjectComplementOf(ObjectSomeValuesFrom(:hasRoute owl:Thing)))
+
+# credits: totals are gotten from Datalog, OWL cannot compute
+EquivalentClasses(:MeetsAiCredits ObjectIntersectionOf(:Applicant
+  DataSomeValuesFrom(:hasAiCredits DatatypeRestriction(xsd:integer xsd:minInclusive "18"^^xsd:integer))))
+EquivalentClasses(:MeetsProgrammingCredits ObjectIntersectionOf(:Applicant
+  DataSomeValuesFrom(:hasProgrammingCredits DatatypeRestriction(xsd:integer xsd:minInclusive "6"^^xsd:integer))))
+EquivalentClasses(:SatisfiesSubjectRequirements ObjectIntersectionOf(:MeetsAiCredits :MeetsProgrammingCredits))
+SubClassOf(:MeetsAiCredits ObjectHasValue(:satisfiesRequirement :req_ai_credits))
+SubClassOf(:MeetsProgrammingCredits ObjectHasValue(:satisfiesRequirement :req_programming_credits))
+
+# a gap is confirmed only for a complete record (R6)
+EquivalentClasses(:AcademicGapConfirmed ObjectIntersectionOf(:IndividualReviewCandidate :CompleteRecordApplicant
+  ObjectUnionOf(ObjectComplementOf(:MeetsAiCredits) ObjectComplementOf(:MeetsProgrammingCredits))))
+EquivalentClasses(:AcademicUnknown ObjectIntersectionOf(:IndividualReviewCandidate :IncompleteRecordApplicant
+  ObjectUnionOf(ObjectComplementOf(:MeetsAiCredits) ObjectComplementOf(:MeetsProgrammingCredits))))
+EquivalentClasses(:AcademicallyCleared ObjectUnionOf(:DirectAdmissionCandidate
+  ObjectIntersectionOf(:IndividualReviewCandidate :SatisfiesSubjectRequirements)))
+# only derivable with closure axioms in the ABox
+EquivalentClasses(:NoProgrammingCourseApplicant ObjectIntersectionOf(:Applicant
+  ObjectAllValuesFrom(:passedCourse ObjectComplementOf(:ProgrammingCourse))))
+
+# programming test (R4)
+EquivalentClasses(:TestExemptApplicant ObjectIntersectionOf(:Applicant
+  ObjectSomeValuesFrom(:holdsDegree ObjectIntersectionOf(:WoDegree
+    ObjectSomeValuesFrom(:awardedFor ObjectSomeValuesFrom(:inField :TestExemptField))))))
+EquivalentClasses(:TestRequiredApplicant ObjectIntersectionOf(:Applicant ObjectUnionOf(
+  ObjectSomeValuesFrom(:holdsDegree :HboDegree)
+  ObjectSomeValuesFrom(:holdsDegree ObjectIntersectionOf(:WoDegree
+    ObjectSomeValuesFrom(:awardedFor ObjectSomeValuesFrom(:inField
+      ObjectIntersectionOf(:FieldOfStudy ObjectComplementOf(:TestExemptField)))))))))
+EquivalentClasses(:PassedTestApplicant ObjectIntersectionOf(:Applicant ObjectSomeValuesFrom(:hasTestResult :PassedTestResult)))
+# failed = a failed attempt and no other kind of attempt (needs the closure of a complete record);
+# a passed retake therefore does not make the applicant a FailedTestApplicant
+EquivalentClasses(:FailedTestApplicant ObjectIntersectionOf(:Applicant ObjectSomeValuesFrom(:hasTestResult :FailedTestResult)
+  ObjectAllValuesFrom(:hasTestResult :FailedTestResult)))
+EquivalentClasses(:PendingTestApplicant ObjectIntersectionOf(:TestRequiredApplicant ObjectMaxCardinality(0 :hasTestResult)))
+EquivalentClasses(:TestOk ObjectUnionOf(:TestExemptApplicant :PassedTestApplicant))
+
+# pre-master
+EquivalentClasses(:ApprovedPackage ObjectIntersectionOf(:PreMastersPackage ObjectSomeValuesFrom(:approvedBy :AdmissionBoard)))
+EquivalentClasses(:CompletedPackage ObjectIntersectionOf(:PreMastersPackage DataHasValue(:isCompleted "true"^^xsd:boolean)))
+EquivalentClasses(:OpenPackage ObjectIntersectionOf(:PreMastersPackage DataHasValue(:isCompleted "false"^^xsd:boolean)))
+EquivalentClasses(:PreMasterApprovedApplicant ObjectIntersectionOf(:Applicant ObjectSomeValuesFrom(:hasAssignedPackage :ApprovedPackage)))
+# a package needs at least one course and at most 30 EC; OWL cannot add up the course credits.
+EquivalentClasses(:ValidPackage ObjectIntersectionOf(:ApprovedPackage ObjectSomeValuesFrom(:includesCourse :Course)
+  DataSomeValuesFrom(:hasPackageCredits DatatypeRestriction(xsd:integer xsd:maxInclusive "30"^^xsd:integer))))
+EquivalentClasses(:OverLimitPackage ObjectIntersectionOf(:PreMastersPackage
+  DataSomeValuesFrom(:hasPackageCredits DatatypeRestriction(xsd:integer xsd:minExclusive "30"^^xsd:integer))))
+EquivalentClasses(:PreMasterInProgressApplicant ObjectIntersectionOf(:PreMastersCandidate
+  ObjectSomeValuesFrom(:hasAssignedPackage ObjectIntersectionOf(:ValidPackage :OpenPackage))))
+EquivalentClasses(:AwaitingReviewApplicant ObjectIntersectionOf(:PreMastersCandidate ObjectMaxCardinality(0 :hasAssignedPackage)))
+
+SubClassOf(:RequirementAssessment ObjectExactCardinality(1 :assessesApplicant :Applicant))
+SubClassOf(:RequirementAssessment ObjectExactCardinality(1 :assessesRequirement :EntryRequirement))
+SubClassOf(:EligibilityAssessment ObjectExactCardinality(1 :assessesApplicant :Applicant))
+SubClassOf(ObjectIntersectionOf(:RequirementAssessment ObjectHasValue(:assessesRequirement :req_ai_credits)
+  ObjectSomeValuesFrom(:assessesApplicant ObjectIntersectionOf(:MeetsAiCredits ObjectHasValue(:hasApplicableRequirement :req_ai_credits)))) ObjectHasValue(:hasStatus :met))
+SubClassOf(ObjectIntersectionOf(:RequirementAssessment ObjectHasValue(:assessesRequirement :req_ai_credits)
+  ObjectSomeValuesFrom(:assessesApplicant ObjectIntersectionOf(:CompleteRecordApplicant ObjectComplementOf(:MeetsAiCredits) ObjectHasValue(:hasApplicableRequirement :req_ai_credits))))
+  ObjectHasValue(:hasStatus :unmet))
+SubClassOf(ObjectIntersectionOf(:RequirementAssessment ObjectHasValue(:assessesRequirement :req_ai_credits)
+  ObjectSomeValuesFrom(:assessesApplicant ObjectIntersectionOf(:IncompleteRecordApplicant ObjectComplementOf(:MeetsAiCredits) ObjectHasValue(:hasApplicableRequirement :req_ai_credits))))
+  ObjectHasValue(:hasStatus :unknown))
+SubClassOf(ObjectIntersectionOf(:RequirementAssessment ObjectHasValue(:assessesRequirement :req_programming_credits)
+  ObjectSomeValuesFrom(:assessesApplicant ObjectIntersectionOf(:MeetsProgrammingCredits ObjectHasValue(:hasApplicableRequirement :req_programming_credits)))) ObjectHasValue(:hasStatus :met))
+SubClassOf(ObjectIntersectionOf(:RequirementAssessment ObjectHasValue(:assessesRequirement :req_programming_credits)
+  ObjectSomeValuesFrom(:assessesApplicant ObjectIntersectionOf(:CompleteRecordApplicant ObjectComplementOf(:MeetsProgrammingCredits) ObjectHasValue(:hasApplicableRequirement :req_programming_credits))))
+  ObjectHasValue(:hasStatus :unmet))
+SubClassOf(ObjectIntersectionOf(:RequirementAssessment ObjectHasValue(:assessesRequirement :req_programming_credits)
+  ObjectSomeValuesFrom(:assessesApplicant ObjectIntersectionOf(:IncompleteRecordApplicant ObjectComplementOf(:MeetsProgrammingCredits) ObjectHasValue(:hasApplicableRequirement :req_programming_credits))))
+  ObjectHasValue(:hasStatus :unknown))
+EquivalentClasses(:MetAssessment ObjectIntersectionOf(:RequirementAssessment ObjectHasValue(:hasStatus :met)))
+EquivalentClasses(:UnmetAssessment ObjectIntersectionOf(:RequirementAssessment ObjectHasValue(:hasStatus :unmet)))
+EquivalentClasses(:UnknownAssessment ObjectIntersectionOf(:RequirementAssessment ObjectHasValue(:hasStatus :unknown)))
+
+#  From situations to an outcome (R7)
+
+SubClassOf(:NoRouteApplicant ObjectHasValue(:hasOutcome :ineligible))
+SubClassOf(:PreMasterInProgressApplicant ObjectHasValue(:hasOutcome :pre_masters_approved))
+SubClassOf(:AwaitingReviewApplicant ObjectHasValue(:hasOutcome :needs_review))
+SubClassOf(ObjectIntersectionOf(:PreMastersCandidate ObjectSomeValuesFrom(:hasAssignedPackage
+  ObjectIntersectionOf(:ApprovedPackage :OverLimitPackage))) ObjectHasValue(:hasOutcome :needs_review))
+SubClassOf(ObjectIntersectionOf(ObjectUnionOf(:DirectAdmissionCandidate :IndividualReviewCandidate) :FailedTestApplicant)
+  ObjectHasValue(:hasOutcome :ineligible))
+SubClassOf(:AcademicGapConfirmed ObjectHasValue(:hasOutcome :ineligible))
+SubClassOf(ObjectIntersectionOf(:AcademicUnknown ObjectUnionOf(:TestOk :PendingTestApplicant))
+  ObjectHasValue(:hasOutcome :needs_review))
+SubClassOf(ObjectIntersectionOf(:AcademicallyCleared :PendingTestApplicant) ObjectHasValue(:hasOutcome :eligible_after_conditions))
+SubClassOf(ObjectIntersectionOf(:AcademicallyCleared :PendingTestApplicant) ObjectHasValue(:hasCondition :cond_pass_programming_test))
+SubClassOf(ObjectIntersectionOf(:AcademicallyCleared :TestOk) ObjectHasValue(:hasOutcome :eligible))
+
+# named outcome classes, used for queries
+EquivalentClasses(:OutcomeEligible ObjectIntersectionOf(:Applicant ObjectHasValue(:hasOutcome :eligible)))
+EquivalentClasses(:OutcomeEligibleAfterConditions ObjectIntersectionOf(:Applicant ObjectHasValue(:hasOutcome :eligible_after_conditions)))
+EquivalentClasses(:OutcomePreMastersApproved ObjectIntersectionOf(:Applicant ObjectHasValue(:hasOutcome :pre_masters_approved)))
+EquivalentClasses(:OutcomeIneligible ObjectIntersectionOf(:Applicant ObjectHasValue(:hasOutcome :ineligible)))
+EquivalentClasses(:OutcomeNeedsReview ObjectIntersectionOf(:Applicant ObjectHasValue(:hasOutcome :needs_review)))
+# unique names for the values the TBox Refers to
+DifferentIndividuals(:direct_admission :individual_review :pre_masters)
+DifferentIndividuals(:met :unmet :unknown :not_applicable)
+DifferentIndividuals(:eligible :eligible_after_conditions :pre_masters_approved :ineligible :needs_review)
+)
